@@ -74,6 +74,10 @@ By measuring user's ping, tps and Mining Speed to estimate when a block is regis
 
 This means that the user is able to greatly increase their efficiency by knowing exactly when to ping glide, not having to rely on muscle memory or pure luck.
 
+### Graphics backend compatibility
+
+POM's block overlays use Minecraft's Blaze3D render-pipeline, device, and staged-buffer APIs rather than issuing direct OpenGL calls. This keeps the rendering path backend-neutral for Minecraft installations using either OpenGL or Vulkan.
+
 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

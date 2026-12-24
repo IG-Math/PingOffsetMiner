@@ -35,7 +35,6 @@ import java.util.OptionalInt;
 //? if >= 26.2 {
 import com.mojang.blaze3d.PrimitiveTopology;
 import net.minecraft.client.renderer.StagedVertexBuffer;
-import oshi.jna.platform.mac.SystemB;
 import pom.rewrite.features.render.HighlightRender;
 import pom.rewrite.features.render.OutlineRender;
 //?}
@@ -156,12 +155,15 @@ public class RenderUtil {
 
         final var builder = stagedBuffer.getVertexBuilder(draw);
 
-        this.renderState.shape.forAllEdges((minX, minY, minZ, maxX, maxY, maxZ) -> {
-           Vector3f start = new Vector3f((float) minX, (float) minY, (float) minZ);
-           Vector3f end = new Vector3f((float) maxX, (float) maxY, (float) maxZ);
-            renderLine(builder, matrices.last().pose(), start, end, this.renderState.color, (float) (this.renderState.width / 100));
-
-        });
+        try {
+            this.renderState.shape.forAllEdges((minX, minY, minZ, maxX, maxY, maxZ) -> {
+                Vector3f start = new Vector3f((float) minX, (float) minY, (float) minZ);
+                Vector3f end = new Vector3f((float) maxX, (float) maxY, (float) maxZ);
+                renderLine(builder, matrices.last().pose(), start, end, this.renderState.color, (float) (this.renderState.width / 100));
+            });
+        } finally {
+            matrices.popPose();
+        }
     }
 
     private void draw(Minecraft client, StagedVertexBuffer.ExecuteInfo info, RenderPipeline pipeline) {
