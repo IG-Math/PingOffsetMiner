@@ -62,10 +62,7 @@ public class PingOffsetMinerClient implements ClientModInitializer {
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, a) -> new CommandHandler().registerCommands(dispatcher));
 
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            clientTick event = new clientTick();
-            EVENT_BUS.post(event);
-        });
+        ClientTickEvents.END_CLIENT_TICK.register(client -> EVENT_BUS.post(new clientTick()));
 
         MutableComponent igetitToggle = Component.literal("[I GET IT]")
                 .withStyle()

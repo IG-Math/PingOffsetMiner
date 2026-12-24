@@ -7,15 +7,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import pom.rewrite.features.debug.Logging;
-import pom.rewrite.features.render.OutlineRender;
-import pom.rewrite.screen.click.ClickGui;
-import pom.rewrite.screen.hud.HudEditScreen;
 import pom.rewrite.utility.Util;
-import pom.rewrite.utility.render.CustomPipelines;
-import pom.rewrite.utility.render.RenderUtil;
 import pom.rewrite.utility.server.ServerStats;
-
-import java.util.Optional;
 
 public class CommandHandler {
 
@@ -24,10 +17,8 @@ public class CommandHandler {
     public void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher) {
         dispatcher.register(ClientCommands.literal("pom")
                 .executes(context -> {
-                    mc.execute(() -> {
-                        mc.setScreenAndShow(new ClickGui());
-                    });
-                    return -1;
+                    Util.sendMsg(Component.literal("Open Ping Offset Miner from OneConfig's configured keybind or mod list."));
+                    return 1;
                 })
                 .then(ClientCommands.literal("tps")
                         .executes(context -> {
@@ -49,10 +40,8 @@ public class CommandHandler {
                         }))
                 .then(ClientCommands.literal("hud")
                         .executes(context -> {
-                            mc.execute(() -> {
-                                mc.setScreenAndShow(new HudEditScreen());
-                            });
-                            return -1;
+                            Util.sendMsg(Component.literal("Use OneConfig's HUD editor to position and configure POM HUDs."));
+                            return 1;
                         }))
         );
         dispatcher.register(ClientCommands.literal("igetit").executes(context -> {

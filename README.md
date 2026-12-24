@@ -108,8 +108,11 @@ POM's block overlays use Minecraft's Blaze3D render-pipeline, device, and staged
 ### Dependencies
 
 These mods are required for POM to function correctly, be sure to download them alongside POM
-* [YACL (Yet Another Config Library)](https://modrinth.com/mod/yacl) : Configuration
-* [ModMenu](https://modrinth.com/mod/modmenu) : Mod Screen
+* [Fabric API](https://modrinth.com/mod/fabric-api)
+* [OneConfig](https://github.com/Polyfrost/OneConfig) 1.6.1 for the supported Minecraft version : Configuration and HUD editor
+* [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) and Compose Multiplatform : OneConfig runtime dependencies
+
+Open OneConfig from its configured keybind or mod list to edit POM settings. Use OneConfig's HUD editor to move the tick, efficiency, debug, and ping/TPS displays.
 
 ### Installation
 

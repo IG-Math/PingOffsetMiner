@@ -9,12 +9,15 @@
 	],
 	"license": "CC0-1.0",
 	"icon": "assets/ping-offset-miner/pom128px.png",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
 		"main": [
 		],
 		"client": [
 			"pom.rewrite.PingOffsetMinerClient"
+		],
+		"oneconfig:config": [
+			"pom.rewrite.config.OneConfigConfigEntrypoint"
 		],
 		"preLaunch": [
 			"pom.rewrite.PingOffsetMinerPreLaunch"
@@ -24,7 +27,11 @@
 		"ping-offset-miner.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19",
-		"minecraft": "${minecraft}"
+		"fabricloader": ">=0.19.5",
+		"minecraft": "${minecraft}",
+		"fabric-api": ">=${fabricApiVersion}",
+		"fabric-language-kotlin": ">=1.14.1+kotlin.2.4.20",
+		"oneconfigv1": ">=1.6.1",
+		"compose-multiplatform": ">=2.1.0"
 	}
 }

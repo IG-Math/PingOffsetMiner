@@ -1,7 +1,8 @@
 package pom.rewrite.config.settings;
 
-import io.wispforest.owo.ui.core.Color;
 import pom.rewrite.config.Feature;
+
+import java.awt.Color;
 
 
 public class SettingColor extends SettingGeneric {
@@ -14,6 +15,6 @@ public class SettingColor extends SettingGeneric {
     }
 
     public Color getColor() {
-        return Color.ofArgb(this.get().getAsInt());
+        return new Color(this.get().getAsInt(), true);
     }
 }

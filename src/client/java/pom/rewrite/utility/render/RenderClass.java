@@ -1,7 +1,6 @@
 package pom.rewrite.utility.render;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import io.wispforest.owo.ui.core.Color;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
@@ -15,6 +14,8 @@ import pom.rewrite.utility.block.BlockUtil;
 import pom.rewrite.utility.server.IslandUtils;
 import pom.rewrite.utility.stats.MiningStats;
 import pom.rewrite.utility.stats.TickStats;
+
+import java.awt.Color;
 
 
 public class RenderClass {

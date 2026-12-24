@@ -11,7 +11,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.*;
-import io.wispforest.owo.ui.core.Color;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -31,6 +30,7 @@ import org.lwjgl.system.MemoryUtil;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
+import java.awt.Color;
 
 //? if >= 26.2 {
 import com.mojang.blaze3d.PrimitiveTopology;
@@ -63,7 +63,7 @@ public class RenderUtil {
     private final StagedVertexBuffer stagedBuffer = new StagedVertexBuffer(() -> "pom buffer", RenderType.SMALL_BUFFER_SIZE);
 
 
-    void renderOutline(LevelRenderContext context, VoxelShape shape, BlockPos pos, io.wispforest.owo.ui.core.Color color, double lineWidth, RenderPipeline pipeline) {
+    void renderOutline(LevelRenderContext context, VoxelShape shape, BlockPos pos, Color color, double lineWidth, RenderPipeline pipeline) {
         this.renderState = new LineState(shape, pos, color, (float) lineWidth);
 
         VertexFormat formatBinding = pipeline.getVertexFormatBinding(0);
@@ -134,7 +134,7 @@ public class RenderUtil {
                 builder,
                 (float) minX, (float) minY, (float) minZ,
                 (float) maxX, (float) maxY, (float) maxZ,
-                color.red(), color.green(),  color.blue(),color.alpha()
+                color.getRed() / 255f, color.getGreen() / 255f, color.getBlue() / 255f, color.getAlpha() / 255f
         ));
 
         matrices.popPose();
@@ -201,7 +201,7 @@ public class RenderUtil {
     }
 
     //? } else {
-    /* void renderOutline(LevelRenderContext context, VoxelShape shape, BlockPos pos, io.wispforest.owo.ui.core.Color color, double lineWidth, RenderPipeline renderPipeline) {
+    /* void renderOutline(LevelRenderContext context, VoxelShape shape, BlockPos pos, Color color, double lineWidth, RenderPipeline renderPipeline) {
         PoseStack matrices = context.poseStack();
         Vec3 camera = context.levelState().cameraRenderState.pos;
 
@@ -254,7 +254,7 @@ public class RenderUtil {
                 buffer,
                 (float) minX, (float) minY, (float) minZ,
                 (float) maxX, (float) maxY, (float) maxZ,
-                color.red(), color.green(),  color.blue(),color.alpha()
+                color.getRed() / 255f, color.getGreen() / 255f, color.getBlue() / 255f, color.getAlpha() / 255f
         ));
         matrices.popPose();
     }
@@ -355,7 +355,7 @@ public class RenderUtil {
 
 
 
-    private void renderLine(VertexConsumer buffer, Matrix4f matrix, Vector3f start, Vector3f end, io.wispforest.owo.ui.core.Color color, float width) {
+    private void renderLine(VertexConsumer buffer, Matrix4f matrix, Vector3f start, Vector3f end, Color color, float width) {
 
         //~ if < 26.2 'mainCamera()' -> 'getMainCamera()'
         Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
@@ -373,10 +373,10 @@ public class RenderUtil {
 
         side.normalize().mul(width / 2f);
 
-        float r = color.red();
-        float g = color.green();
-        float b = color.blue();
-        float a = color.alpha();
+        float r = color.getRed() / 255f;
+        float g = color.getGreen() / 255f;
+        float b = color.getBlue() / 255f;
+        float a = color.getAlpha() / 255f;
 
         buffer.addVertex(matrix, start.x() + side.x(), start.y() + side.y(), start.z() + side.z()).setColor(r, g, b, a);
         buffer.addVertex(matrix, start.x() - side.x(), start.y() - side.y(), start.z() - side.z()).setColor(r, g, b, a);

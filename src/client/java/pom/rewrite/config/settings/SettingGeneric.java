@@ -4,8 +4,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-import io.wispforest.owo.ui.core.Color;
 import pom.rewrite.config.ConfigHandler;
+
+import java.awt.Color;
 
 public class SettingGeneric {
     public String name;
@@ -28,7 +29,7 @@ public class SettingGeneric {
             case Number number -> new JsonPrimitive(number);
             case JsonObject jsonObject -> jsonObject;
             case Enum<?> en ->  new JsonPrimitive(en.name());
-            case Color color -> new JsonPrimitive(color.argb());
+            case Color color -> new JsonPrimitive(color.getRGB());
 
             case Iterable<?> iterable -> {
                 JsonArray array = new JsonArray();

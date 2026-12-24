@@ -1,10 +1,11 @@
 package pom.rewrite.features.render;
 
-import io.wispforest.owo.ui.core.Color;
 import pom.rewrite.config.Feature;
 import pom.rewrite.config.settings.SettingBoolean;
 import pom.rewrite.config.settings.SettingColor;
 import pom.rewrite.config.settings.SettingNum;
+
+import java.awt.Color;
 
 
 public class OutlineRender {
