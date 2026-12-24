@@ -104,8 +104,8 @@ This means that the user is able to greatly increase their efficiency by knowing
 ### Dependencies
 
 These mods are required for POM to function correctly, be sure to download them alongside POM
-* [YACL (Yet Another Config Library)](https://modrinth.com/mod/yacl) : Configuration
-* [ModMenu](https://modrinth.com/mod/modmenu) : Mod Screen
+* [OneConfig](https://modrinth.com/mod/oneconfig) : Configuration screen and HUD editor
+* [PolyCompose](https://modrinth.com/mod/polycompose) and Fabric Language Kotlin : OneConfig dependencies
 
 ### Installation
 
@@ -120,7 +120,7 @@ To download POM itself, head to the [Modrinth page](https://modrinth.com/mod/pin
 <!-- USAGE EXAMPLES -->
 ## Usage
 
-Using Pom is very simple. The mod makes a default Configuration for the user with pre-defined settings, letting users to plug-and-play.
+Open OneConfig with **Right Shift** and select Ping Offset Miner to configure the mod. Use its HUD editor to place and enable POM's HUDs.
 
 POM will add a highlighting box over the block the user is looking at. When mining, the overlay changes color to indicate that the block is broken, and the user can safely start mining another block.
 

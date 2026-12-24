@@ -16,15 +16,17 @@
 		"client": [
 			"pom.rewrite.PingOffsetMinerClient"
 		],
-		"preLaunch": [
-			"pom.rewrite.PingOffsetMinerPreLaunch"
+		"oneconfig:config": [
+			"pom.rewrite.config.OneConfigConfigEntrypoint"
 		]
 	},
 	"mixins": [
-		"ping-offset-miner.mixins.json"
+		"${mixin_config}"
 	],
 	"depends": {
 		"fabricloader": ">=0.19",
-		"minecraft": "${minecraft}"
+		"minecraft": "${minecraft}",
+		"fabric-api": "*",
+		"oneconfigv1": ">=${oneconfig}"
 	}
 }

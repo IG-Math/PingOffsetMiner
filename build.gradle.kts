@@ -12,11 +12,7 @@ version = "${property("mod_version")}+${sc.current.version}"
 base.archivesName = property("archives_base_name") as String
 
 repositories {
-
-	maven("https://maven.wispforest.io/releases/")
-
-	// since owo 0.13.0, jitpack is required for kdl4j
-	maven("https://jitpack.io")
+	maven("https://repo.polyfrost.org/releases")
 
 	maven("https://maven.terraformersmc.com/") {
 		name = "Terraformers"
@@ -32,6 +28,14 @@ repositories {
 	mavenCentral()
 }
 
+val fabricApiVersion = when (sc.current.version) {
+	"26.1.2" -> "0.155.5+26.1.2"
+	"26.2" -> "0.161.2+26.2"
+	else -> property("fabric_api_version").toString()
+}
+val oneConfigVersion = property("oneconfig_version").toString()
+val oneConfigMinecraftVersion = if (sc.current.version == "26.1.2") "26.1" else sc.current.version
+
 loom {
 	splitEnvironmentSourceSets()
 
@@ -40,6 +44,28 @@ loom {
 		create("ping-offset-miner") {
 			sourceSet(sourceSets.main.get())
 			sourceSet(sourceSets.named("client").get())
+		}
+	}
+}
+
+sourceSets.named("client") {
+	java {
+		exclude("pom/rewrite/screen/click/**")
+		exclude("pom/rewrite/screen/hud/HudEditScreen.java")
+		exclude("pom/rewrite/screen/hud/HudElement.java")
+
+		if (sc.current.version == "26.3") {
+			exclude("pom/rewrite/utility/render/CustomPipelines.java")
+			exclude("pom/rewrite/utility/render/RenderClass.java")
+			exclude("pom/rewrite/utility/render/RenderUtil.java")
+			exclude("pom/rewrite/utility/stats/ParticlePacketAccessors.java")
+			srcDir("src/26.3/client")
+		}
+	}
+
+	resources {
+		if (sc.current.version == "26.3") {
+			srcDir("src/26.3/client/resources")
 		}
 	}
 }
@@ -64,15 +90,23 @@ dependencies {
 	minecraft("com.mojang:minecraft:${sc.current.version}")
 
 	// fabric api
-	implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
+	implementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
 
 	// fabric loader
 	implementation("net.fabricmc:fabric-loader:${property("loader_version")}")
 
-	// owo
-	implementation("io.wispforest:owo-lib:${property("owo_version")}")
-	include("io.wispforest:owo-sentinel:${property("owo_version")}")
-
+	// OneConfig API (the mod itself remains a user-installed dependency)
+	for (module in arrayOf("config", "config-impl", "events", "hud")) {
+		compileOnly("org.polyfrost.oneconfig:$module:$oneConfigVersion") {
+			isTransitive = false
+		}
+	}
+	compileOnly("org.polyfrost:polycompose-core:${property("polycompose_version")}") {
+		isTransitive = false
+	}
+	compileOnly("org.polyfrost.oneconfig:$oneConfigMinecraftVersion-fabric:$oneConfigVersion") {
+		isTransitive = false
+	}
 
 	// orbit
 	implementation("meteordevelopment:orbit:${property("orbit_version")}")
@@ -85,7 +119,9 @@ dependencies {
 tasks.processResources {
 	val props = mapOf(
 		"version" to project.version,
-		"minecraft" to (project.findProperty("mod.mc_compat") ?: project.property("minecraft_version"))
+		"oneconfig" to oneConfigVersion,
+		"minecraft" to (project.findProperty("mod.mc_compat") ?: sc.current.version),
+		"mixin_config" to if (sc.current.version == "26.3") "ping-offset-miner-26.3.mixins.json" else "ping-offset-miner.mixins.json"
 	)
 
 	inputs.properties(props)

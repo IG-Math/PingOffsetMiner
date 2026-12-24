@@ -134,14 +134,15 @@ public class MiningStats {
             if (mc.level == null || mc.player == null) return;
             if (!mc.options.keyAttack.isDown()) return;
 
-            if (packet.getParticle().getType() == ParticleTypes.HAPPY_VILLAGER ||
-                packet.getParticle().getType() == ParticleTypes.CRIT) {
+            var particle = ParticlePacketAccessors.particle(packet);
+            if (particle.getType() == ParticleTypes.HAPPY_VILLAGER ||
+                particle.getType() == ParticleTypes.CRIT) {
 
                 if (mc.hitResult instanceof BlockHitResult hr && hr.getType() == HitResult.Type.BLOCK) {
                     BlockPos pos = hr.getBlockPos();
-                    double px = packet.getX();
-                    double py = packet.getY();
-                    double pz = packet.getZ();
+                    double px = ParticlePacketAccessors.x(packet);
+                    double py = ParticlePacketAccessors.y(packet);
+                    double pz = ParticlePacketAccessors.z(packet);
 
                     if (px > pos.getX() - 0.12 && px < pos.getX() + 1.12 &&
                         py > pos.getY() - 0.12 && py < pos.getY() + 1.12 &&

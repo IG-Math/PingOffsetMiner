@@ -18,6 +18,5 @@
   "overwrites": {
     "requireAnnotations": false
   },
-  "client": [
-  ]
+  "client": []
 }

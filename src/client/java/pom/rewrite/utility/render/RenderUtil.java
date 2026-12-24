@@ -11,7 +11,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.*;
-import io.wispforest.owo.ui.core.Color;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -31,6 +30,7 @@ import org.lwjgl.system.MemoryUtil;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
+import java.awt.Color;
 
 //? if >= 26.2 {
 import com.mojang.blaze3d.PrimitiveTopology;
@@ -64,7 +64,7 @@ public class RenderUtil {
     private final StagedVertexBuffer stagedBuffer = new StagedVertexBuffer(() -> "pom buffer", RenderType.SMALL_BUFFER_SIZE);
 
 
-    void renderOutline(LevelRenderContext context, VoxelShape shape, BlockPos pos, io.wispforest.owo.ui.core.Color color, double lineWidth, RenderPipeline pipeline) {
+    void renderOutline(LevelRenderContext context, VoxelShape shape, BlockPos pos, Color color, double lineWidth, RenderPipeline pipeline) {
         this.renderState = new LineState(shape, pos, color, (float) lineWidth);
 
         VertexFormat formatBinding = pipeline.getVertexFormatBinding(0);
@@ -135,7 +135,7 @@ public class RenderUtil {
                 builder,
                 (float) minX, (float) minY, (float) minZ,
                 (float) maxX, (float) maxY, (float) maxZ,
-                color.red(), color.green(),  color.blue(),color.alpha()
+                color.getRed() / 255f, color.getGreen() / 255f, color.getBlue() / 255f, color.getAlpha() / 255f
         ));
 
         matrices.popPose();
@@ -162,6 +162,7 @@ public class RenderUtil {
             renderLine(builder, matrices.last().pose(), start, end, this.renderState.color, (float) (this.renderState.width / 100));
 
         });
+        matrices.popPose();
     }
 
     private void draw(Minecraft client, StagedVertexBuffer.ExecuteInfo info, RenderPipeline pipeline) {
@@ -194,233 +195,66 @@ public class RenderUtil {
         }
     }
 
-    public void close() {
-        stagedBuffer.close();
-    }
-
-    //? } else {
-    /* void renderOutline(LevelRenderContext context, VoxelShape shape, BlockPos pos, io.wispforest.owo.ui.core.Color color, double lineWidth, RenderPipeline renderPipeline) {
-        PoseStack matrices = context.poseStack();
-        Vec3 camera = context.levelState().cameraRenderState.pos;
-
-        matrices.pushPose();
-
-        double x = pos.getX() - camera.x;
-        double y = pos.getY() - camera.y;
-        double z = pos.getZ() - camera.z;
-        matrices.translate((float) x, (float) y, (float) z);
-
-        if (buffer == null) {
-
-
-            buffer = new BufferBuilder(allocator, renderPipeline.getVertexFormatMode(), renderPipeline.getVertexFormat());
-        }
-
-        Matrix4f matrix = matrices.last().pose();
-
-        shape.forAllEdges((minX, minY, minZ, maxX, maxY, maxZ) -> {
-
-            Vector3f start = new Vector3f((float)minX, (float)minY, (float)minZ);
-            Vector3f end = new Vector3f((float)maxX, (float)maxY, (float)maxZ);
-
-            renderLine(buffer, matrix, start,  end, color, (float) (lineWidth / 100));
-
-        });
-
-        matrices.popPose();
-    }
-
-      void renderHighlight(LevelRenderContext context, VoxelShape shape, BlockPos pos, Color color, RenderPipeline renderPipeline) {
-        PoseStack matrices = context.poseStack();
-        Vec3 camera = context.levelState().cameraRenderState.pos;
-
-        matrices.pushPose();
-
-        float x = (float) (pos.getX() - camera.x);
-        float y = (float) (pos.getY() - camera.y);
-        float z = (float) (pos.getZ() - camera.z);
-
-        matrices.translate(x, y, z);
-
-        if (buffer == null) {
-
-            buffer = new BufferBuilder(allocator, renderPipeline.getVertexFormatMode(), renderPipeline.getVertexFormat());
-        }
-
-        shape.forAllBoxes((minX, minY, minZ, maxX, maxY, maxZ) -> renderFilledBox(
-                matrices.last().pose(),
-                buffer,
-                (float) minX, (float) minY, (float) minZ,
-                (float) maxX, (float) maxY, (float) maxZ,
-                color.red(), color.green(),  color.blue(),color.alpha()
-        ));
-        matrices.popPose();
-    }
-
-    void draw(Minecraft client, @SuppressWarnings("SameParameterValue") RenderPipeline pipeline) {
-
-        MeshData builtBuffer = buffer.buildOrThrow();
-        MeshData.DrawState drawParameters = builtBuffer.drawState();
-        VertexFormat format = drawParameters.format();
-
-        GpuBuffer vertices = upload(drawParameters, format, builtBuffer);
-
-        draw(client, pipeline, builtBuffer, drawParameters, vertices, format);
-
-        vertexBuffer.rotate();
-        buffer = null;
-    }
-
-    private GpuBuffer upload(MeshData.DrawState drawParameters, VertexFormat format, MeshData builtBuffer) {
-        int vertexBufferSize = drawParameters.vertexCount() * format.getVertexSize();
-
-        if (vertexBuffer == null || vertexBuffer.size() < vertexBufferSize) {
-            if (vertexBuffer != null) {
-                vertexBuffer.close();
-            }
-
-            vertexBuffer = new MappableRingBuffer(() -> MOD_ID + " render pipeline", GpuBuffer.USAGE_VERTEX | GpuBuffer.USAGE_MAP_WRITE, vertexBufferSize);
-        }
-
-        CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
-
-        try (GpuBuffer.MappedView mappedView = commandEncoder.mapBuffer(vertexBuffer.currentBuffer().slice(0, builtBuffer.vertexBuffer().remaining()), false, true)) {
-            MemoryUtil.memCopy(builtBuffer.vertexBuffer(), mappedView.data());
-        }
-
-        return vertexBuffer.currentBuffer();
-    }
-
-    private static void draw(Minecraft client, RenderPipeline pipeline, MeshData builtBuffer, MeshData.DrawState drawParameters, GpuBuffer vertices, VertexFormat format) {
-        GpuBuffer indices;
-        VertexFormat.IndexType indexType;
-
-        if (pipeline.getVertexFormatMode() == VertexFormat.Mode.QUADS) {
-            builtBuffer.sortQuads(allocator, RenderSystem.getProjectionType().vertexSorting());
-
-
-            indices = pipeline.getVertexFormat().uploadImmediateIndexBuffer(builtBuffer.indexBuffer());
-            indexType = builtBuffer.drawState().indexType();
-        } else {
-            RenderSystem.AutoStorageIndexBuffer shapeIndexBuffer = RenderSystem.getSequentialBuffer(pipeline.getVertexFormatMode());
-            indices = shapeIndexBuffer.getBuffer(drawParameters.indexCount());
-            indexType = shapeIndexBuffer.type();
-        }
-
-        GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms()
-                .writeTransform(RenderSystem.getModelViewMatrix(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
-
-        var depthView = client.getMainRenderTarget().getDepthTextureView();
-
-        try (RenderPass renderPass = RenderSystem.getDevice()
-                .createCommandEncoder()
-                .createRenderPass(
-                        () -> MOD_ID + "pom pipeline renderer",
-                        client.getMainRenderTarget().getColorTextureView(),
-                        OptionalInt.empty(),
-                        depthView,
-                        java.util.OptionalDouble.empty()
-                )) {
-            renderPass.setPipeline(pipeline);
-
-            RenderSystem.bindDefaultUniforms(renderPass);
-            renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-
-
-            renderPass.setVertexBuffer(0, vertices);
-            renderPass.setIndexBuffer(indices, indexType);
-
-            renderPass.drawIndexed(0, 0, drawParameters.indexCount(), 1);
-        }
-        builtBuffer.close();
-
-    }
-
-     public void close() {
-        allocator.close();
-
-        if (vertexBuffer != null) {
-            vertexBuffer.close();
-            vertexBuffer = null;
-        }
-    }
-
-    */
-    //? }
-
-
-
-
-
-
-    private void renderLine(VertexConsumer buffer, Matrix4f matrix, Vector3f start, Vector3f end, io.wispforest.owo.ui.core.Color color, float width) {
-
-        //~ if < 26.2 'mainCamera()' -> 'getMainCamera()'
-        Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
-
-        Vector3f lineDir = new Vector3f(end).sub(start).normalize();
-
-        Vector3f toCamera = new Vector3f(0, 0, 1).rotate(camera.rotation());
-
-        Vector3f side = new Vector3f(lineDir).cross(toCamera);
-
+    private static void renderLine(
+            VertexConsumer buffer,
+            Matrix4f matrix,
+            Vector3f start,
+            Vector3f end,
+            Color color,
+            float width
+    ) {
+        Vector3f lineDirection = new Vector3f(end).sub(start).normalize();
+        Vector3f side = new Vector3f(lineDirection).cross(new Vector3f(0, 0, 1));
         if (side.lengthSquared() < 0.001f) {
-            Vector3f cameraUp = new Vector3f(0, 1, 0).rotate(camera.rotation());
-            side = new Vector3f(lineDir).cross(cameraUp);
+            side = new Vector3f(lineDirection).cross(new Vector3f(0, 1, 0));
         }
-
         side.normalize().mul(width / 2f);
+        float red = color.getRed() / 255f;
+        float green = color.getGreen() / 255f;
+        float blue = color.getBlue() / 255f;
+        float alpha = color.getAlpha() / 255f;
 
-        float r = color.red();
-        float g = color.green();
-        float b = color.blue();
-        float a = color.alpha();
-
-        buffer.addVertex(matrix, start.x() + side.x(), start.y() + side.y(), start.z() + side.z()).setColor(r, g, b, a);
-        buffer.addVertex(matrix, start.x() - side.x(), start.y() - side.y(), start.z() - side.z()).setColor(r, g, b, a);
-        buffer.addVertex(matrix, end.x() - side.x(), end.y() - side.y(), end.z() - side.z()).setColor(r, g, b, a);
-        buffer.addVertex(matrix, end.x() + side.x(), end.y() + side.y(), end.z() + side.z()).setColor(r, g, b, a);
-
-        buffer.addVertex(matrix, end.x() + side.x(), end.y() + side.y(), end.z() + side.z()).setColor(r, g, b, a);
-        buffer.addVertex(matrix, end.x() - side.x(), end.y() - side.y(), end.z() - side.z()).setColor(r, g, b, a);
-        buffer.addVertex(matrix, start.x() - side.x(), start.y() - side.y(), start.z() - side.z()).setColor(r, g, b, a);
-        buffer.addVertex(matrix, start.x() + side.x(), start.y() + side.y(), start.z() + side.z()).setColor(r, g, b, a);
+        buffer.addVertex(matrix, start.x() + side.x(), start.y() + side.y(), start.z() + side.z()).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, start.x() - side.x(), start.y() - side.y(), start.z() - side.z()).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, end.x() - side.x(), end.y() - side.y(), end.z() - side.z()).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, end.x() + side.x(), end.y() + side.y(), end.z() + side.z()).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, end.x() + side.x(), end.y() + side.y(), end.z() + side.z()).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, end.x() - side.x(), end.y() - side.y(), end.z() - side.z()).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, start.x() - side.x(), start.y() - side.y(), start.z() - side.z()).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, start.x() + side.x(), start.y() + side.y(), start.z() + side.z()).setColor(red, green, blue, alpha);
     }
-    private void renderFilledBox(Matrix4fc positionMatrix, VertexConsumer buffer, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, float red, float green, float blue, float alpha) {
-        // Front Face
-        buffer.addVertex(positionMatrix, minX, minY, maxZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, maxX, minY, maxZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, minX, maxY, maxZ).setColor(red, green, blue, alpha);
 
-        // Back face
-        buffer.addVertex(positionMatrix, maxX, minY, minZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, minX, minY, minZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, minX, maxY, minZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-
-        // Left face
-        buffer.addVertex(positionMatrix, minX, minY, minZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, minX, minY, maxZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, minX, maxY, maxZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, minX, maxY, minZ).setColor(red, green, blue, alpha);
-
-        // Right face
-        buffer.addVertex(positionMatrix, maxX, minY, maxZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, maxX, minY, minZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-
-        // Top face
-        buffer.addVertex(positionMatrix, minX, maxY, maxZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, minX, maxY, minZ).setColor(red, green, blue, alpha);
-
-        // Bottom face
-        buffer.addVertex(positionMatrix, minX, minY, minZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, maxX, minY, minZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, maxX, minY, maxZ).setColor(red, green, blue, alpha);
-        buffer.addVertex(positionMatrix, minX, minY, maxZ).setColor(red, green, blue, alpha);
+    private static void renderFilledBox(
+            Matrix4fc matrix,
+            VertexConsumer buffer,
+            float minX, float minY, float minZ,
+            float maxX, float maxY, float maxZ,
+            float red, float green, float blue, float alpha
+    ) {
+        buffer.addVertex(matrix, minX, minY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, minY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, maxY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, minY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, minY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, maxY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, maxY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, minY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, minY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, maxY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, maxY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, minY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, minY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, maxY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, maxY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, maxY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, maxY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, minY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, minY, minZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, minY, maxZ).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, minY, maxZ).setColor(red, green, blue, alpha);
     }
+    //?}
 }

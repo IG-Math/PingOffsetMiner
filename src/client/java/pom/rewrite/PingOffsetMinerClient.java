@@ -10,11 +10,9 @@ import net.minecraft.network.chat.*;
 import net.minecraft.world.InteractionResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import pom.rewrite.config.ConfigHandler;
 import pom.rewrite.config.Feature;
 import pom.rewrite.events.clientTick;
 import pom.rewrite.features.debug.Logging;
-import pom.rewrite.screen.hud.HudManager;
 import pom.rewrite.utility.Util;
 import pom.rewrite.utility.block.BlockData;
 import pom.rewrite.utility.block.BlockUtil;
@@ -40,9 +38,6 @@ public class PingOffsetMinerClient implements ClientModInitializer {
 
         System.setProperty("devauth.enabled", "true");
 
-        ConfigHandler.load();
-
-
         EVENT_BUS.registerLambdaFactory("pom.rewrite", (lookupInMethod, klass) -> {
             try {
                 return (MethodHandles.Lookup) lookupInMethod.invoke(null, klass, MethodHandles.lookup());
@@ -57,7 +52,6 @@ public class PingOffsetMinerClient implements ClientModInitializer {
         BlockData.getInstance().init();
         TickStats.instance().init();
         IslandUtils.init();
-        HudManager.init();
         EfficiencyStats.getInstance().init();
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, a) -> new CommandHandler().registerCommands(dispatcher));

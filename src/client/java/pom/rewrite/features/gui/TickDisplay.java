@@ -1,10 +1,10 @@
 package pom.rewrite.features.gui;
 
-import io.wispforest.owo.ui.core.Color;
 import pom.rewrite.config.Feature;
 import pom.rewrite.config.settings.SettingColor;
 import pom.rewrite.config.settings.SettingInt;
 
+import java.awt.Color;
 
 public class TickDisplay {
     public static final Feature instance = new Feature("tickDisplay", true);
