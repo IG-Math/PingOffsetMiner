@@ -23,39 +23,45 @@
 
 <!-- PROJECT LOGO -->
 <br />
+<h1 align="center">Disclaimer: This repository is an **unofficial fork** of the following project.</h1>
+<h3 align="center">It is **not affiliated with, endorsed by, or supported by** the original authors or maintainers.<h3>
+<h3 align="center">This project uses AI, and the code may contain unexpected behavior, bugs, or vulnerabilities. Use it at your own risk. The author assumes no liability for any damages resulting from its use.<h3>
+<h3 align="center">**Support & Issues:** Please do not report issues from this fork to the upstream project. Open an issue here instead.<h3>
 <div align="center">
-  <a href="https://github.com/Revvilon/PingOffsetMiner">
-    <img src="src/main/resources/assets/ping-offset-miner/pom.svg" alt="Logo" width="250" height="250">
+  <a href="https://github.com/Revvilon/PingOffsetMiner">Upstream Project (Archived)
+    <!--<img src="src/main/resources/assets/ping-offset-miner/pom.svg" alt="Logo" width="250" height="250">-->
   </a>
 
-<h3 align="center">Ping Offset Miner</h3>
 
-  <p align="center">
-    The ping gliding mod
-    <br />
 
-[![Discord-shield]][Discord-url] [![Modrinth-shield]][Modrinth-url] [![Github-shield]][Github-url]
+<!--[![Discord-shield]][Discord-url] [![Modrinth-shield]][Modrinth-url] [![Github-shield]][Github-url]-->
 
   </p>
 </div>
 
 
+<h1 align="center">Ping Offset Miner(Unofficial)</h3>
 
+  <p align="center">
+    The unofficial fork of ping gliding mod
+    <br />
+    
+    
 <!-- TABLE OF CONTENTS -->
 <details>
   <summary>Table of Contents</summary>
   <ol>
     <li>
-      <a href="#about-pom">About POM</a>
+      <a href="#about-pomu">About POMU</a>
     </li>
     <li>
-      <a href="#getting-started-with-pom">Getting Started with POM</a>
+      <a href="#getting-started-with-pomu">Getting Started with POM</a>
       <ul>
         <li><a href="#dependencies">Dependencies</a></li>
         <li><a href="#installation">Installation</a></li>
       </ul>
     </li>
-    <li><a href="#usage">Usage</a></li>
+    <!--<li><a href="#usage">Usage</a></li>-->
     <li><a href="#contact">Contact</a></li>
     <li><a href="#acknowledgments">Acknowledgments</a></li>
   </ol>
@@ -64,15 +70,19 @@
 
 
 <!-- ABOUT THE PROJECT -->
-## About POM
+## About POMU
 
-Mining with high or unstable ping in Hypixel Skyblock can decrease efficiency by a severe amount. Though, with proper skill and knowledge, it is still possible to mitigate this with ping gliding.
+<!--Mining with high or unstable ping in Hypixel Skyblock can decrease efficiency by a severe amount. Though, with proper skill and knowledge, it is still possible to mitigate this with ping gliding.
 
 The problem is ping gliding can be inconsistent, even for the most skilled miners out there. With POM, you don't have to guess.
 
 By measuring user's ping, tps and Mining Speed to estimate when a block is registered as broken on the server, POM provides visual / auditory feedback to the user when it is safe to start mining another block.
 
-This means that the user is able to greatly increase their efficiency by knowing exactly when to ping glide, not having to rely on muscle memory or pure luck.
+This means that the user is able to greatly increase their efficiency by knowing exactly when to ping glide, not having to rely on muscle memory or pure luck.-->
+
+See the [[upstream project]](https://github.com/Revvilon/PingOffsetMiner) for the details.
+
+I modified this repository so that it runs with oneconfig instead of owo, and made it compatible with Minecraft 26.3
 
 
 
@@ -82,43 +92,46 @@ This means that the user is able to greatly increase their efficiency by knowing
 
 <!-- GETTING STARTED -->
 
-## Getting started with POM
+## Getting started with POMU
 
 
 <details>
   <summary style="font-weight: bold">Frequently Asked Questions</summary>
 
 
-### Is POM safe?
-- Yes. POM does not break any TOS of the Hypixel Network. POM does not automate any task for the user, it only provides information that the user can then react upon. This mod is not and wil never be unsafe to use.
+### Is POMU safe?
+- I hope Yes. POMU does not break any TOS of the Hypixel Network as well as the original project. 
 
-- Furthermore, the project will always remain open-sourced, meaning anyone is able to freely look through the code at any time.
+- This project uses AI, and the code may contain unexpected behavior, bugs, or vulnerabilities. Use it at your own risk. The author assumes no liability for any damages resulting from its use.
 
-### Lorem ipsum
+<!--### Lorem ipsum
 - Dolor sit amet
 
 ### Lorem ipsum
-- Dolor sit amet
+- Dolor sit amet-->
 </details>
 
 ### Dependencies
 
-These mods are required for POM to function correctly, be sure to download them alongside POM
-* [YACL (Yet Another Config Library)](https://modrinth.com/mod/yacl) : Configuration
-* [ModMenu](https://modrinth.com/mod/modmenu) : Mod Screen
+In addition to the original project's dependencies(except for owo), oneconfig is needed for configuration.
+* [OneConfig](https://modrinth.com/mod/oneconfig) : Configuration
 
 ### Installation
 
-> *It is recommended to use the [Modrinth App](https://modrinth.com/app)*
+<!--> *It is recommended to use the [Modrinth App](https://modrinth.com/app)*
+To download POM itself, head to the [Modrinth page](https://modrinth.com/mod/ping-offset-miner/versions) and download the latest mod version compatible with your minecraft version-->
+This mod does not published to modrinth, and no releases in github.
 
-To download POM itself, head to the [Modrinth page](https://modrinth.com/mod/ping-offset-miner/versions) and download the latest mod version compatible with your minecraft version
+To use this mod, clone this repository and **carefully check the code**.
+
+Then build the mod, put the output .jar file to your instance's mod folder.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
 
 <!-- USAGE EXAMPLES -->
-## Usage
+<!--## Usage
 
 Using Pom is very simple. The mod makes a default Configuration for the user with pre-defined settings, letting users to plug-and-play.
 
@@ -130,11 +143,12 @@ _[Video example](https://studio.youtube.com/video/vtLrljxI1W0/edit)_
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-
+-->
 <!-- CONTACT -->
 ## Contact
 
-To talk to me, join the [Mining Cult Discord][Discord-url] and chat in the [POM discussion channel](https://discord.com/channels/963602635720622090/1472500074364801084)
+<!--To talk to me, join the [Mining Cult Discord][Discord-url] and chat in the [POM discussion channel](https://discord.com/channels/963602635720622090/1472500074364801084)-->
+Just open issue. It take me up to 2 month to reply.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -145,10 +159,12 @@ To talk to me, join the [Mining Cult Discord][Discord-url] and chat in the [POM 
 
 Developing this mod was not easy. I have never before programmed in Java and thus required tons of help to reach this state with my mod.
 
+*  **[ping offset miner](https://github.com/Revvilon/PingOffsetMiner): the origical project**
+*  **[oneconfig](https://github.com/Polyfrost/OneConfig): the alternative of owo
 *  **[Odin Mod](https://github.com/odtheking/Odin): showed me how to read networking statistics**
 *  **[NoFrills](https://github.com/WhatYouThing/NoFrills): Amazing Skyblock mod, a lot of inspiration taken**
 *  **[Orbit Event System](https://github.com/MeteorDevelopment/orbit): A blazingly fast Event Handler used all throughout the mod**
-*  **Momen: Designed the mod logo**
+<!--*  **Momen: Designed the mod logo**-->
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
