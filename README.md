@@ -1,4 +1,4 @@
-l<!-- Improved compatibility of back to top link: See: https://github.com/Revvilon/PingOffsetMiner/pull/73 -->
+<!-- Improved compatibility of back to top link: See: https://github.com/Revvilon/PingOffsetMiner/pull/73 -->
 <a id="readme-top"></a>
 <!--
 *** Thanks for checking out the Best-README-Template. If you have a suggestion
