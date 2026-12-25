@@ -1,4 +1,4 @@
-<!-- Improved compatibility of back to top link: See: https://github.com/Revvilon/PingOffsetMiner/pull/73 -->
+l<!-- Improved compatibility of back to top link: See: https://github.com/Revvilon/PingOffsetMiner/pull/73 -->
 <a id="readme-top"></a>
 <!--
 *** Thanks for checking out the Best-README-Template. If you have a suggestion
@@ -118,8 +118,9 @@ In addition to the original project's dependencies(except for owo), oneconfig is
 
 ### Installation
 
-<!--> *It is recommended to use the [Modrinth App](https://modrinth.com/app)*
+<!-- *It is recommended to use the [Modrinth App](https://modrinth.com/app)*
 To download POM itself, head to the [Modrinth page](https://modrinth.com/mod/ping-offset-miner/versions) and download the latest mod version compatible with your minecraft version-->
+
 This mod does not published to modrinth, and no releases in github.
 
 To use this mod, clone this repository and **carefully check the code**.
