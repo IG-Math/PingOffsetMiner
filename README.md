@@ -23,10 +23,10 @@
 
 <!-- PROJECT LOGO -->
 <br />
-<h1 align="center">Disclaimer: This repository is an **unofficial fork** of the following project.</h1>
-<h3 align="center">It is **not affiliated with, endorsed by, or supported by** the original authors or maintainers.<h3>
+<h3 align="center">Disclaimer: This repository is an **unofficial fork** of the following project.</h1>
+<h3 align="center">It is not affiliated with, endorsed by, or supported by the original authors or maintainers.<h3>
 <h3 align="center">This project uses AI, and the code may contain unexpected behavior, bugs, or vulnerabilities. Use it at your own risk. The author assumes no liability for any damages resulting from its use.<h3>
-<h3 align="center">**Support & Issues:** Please do not report issues from this fork to the upstream project. Open an issue here instead.<h3>
+<h3 align="center">Support & Issues: Please do not report issues from this fork to the upstream project. Open an issue here instead.<h3>
 <div align="center">
   <a href="https://github.com/Revvilon/PingOffsetMiner">Upstream Project (Archived)
     <!--<img src="src/main/resources/assets/ping-offset-miner/pom.svg" alt="Logo" width="250" height="250">-->
@@ -80,7 +80,7 @@ By measuring user's ping, tps and Mining Speed to estimate when a block is regis
 
 This means that the user is able to greatly increase their efficiency by knowing exactly when to ping glide, not having to rely on muscle memory or pure luck.-->
 
-See the [[upstream project]](https://github.com/Revvilon/PingOffsetMiner) for the details.
+See the [upstream project](https://github.com/Revvilon/PingOffsetMiner) for the details.
 
 I modified this repository so that it runs with oneconfig instead of owo, and made it compatible with Minecraft 26.3
 
@@ -160,7 +160,7 @@ Just open issue. It take me up to 2 month to reply.
 Developing this mod was not easy. I have never before programmed in Java and thus required tons of help to reach this state with my mod.
 
 *  **[ping offset miner](https://github.com/Revvilon/PingOffsetMiner): the origical project**
-*  **[oneconfig](https://github.com/Polyfrost/OneConfig): the alternative of owo
+*  **[oneconfig](https://github.com/Polyfrost/OneConfig): the alternative of owo**
 *  **[Odin Mod](https://github.com/odtheking/Odin): showed me how to read networking statistics**
 *  **[NoFrills](https://github.com/WhatYouThing/NoFrills): Amazing Skyblock mod, a lot of inspiration taken**
 *  **[Orbit Event System](https://github.com/MeteorDevelopment/orbit): A blazingly fast Event Handler used all throughout the mod**
