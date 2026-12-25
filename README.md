@@ -16,7 +16,6 @@
 *** https://www.markdownguide.org/basic-syntax/#reference-style-links
 -->
 <!-- PROJECT LOGO -->
-<br />
 <h3 align="center">Disclaimer: This repository is an unofficial fork of the following project.</h1>
 <h3 align="center">It is not affiliated with, endorsed by, or supported by the original authors or maintainers.<h3>
 <h3 align="center">This project uses AI, and the code may contain unexpected behavior, bugs, or vulnerabilities. Use it at your own risk. The author assumes no liability for any damages resulting from its use.<h3>
